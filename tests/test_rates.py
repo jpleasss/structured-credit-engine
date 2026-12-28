@@ -1,5 +1,13 @@
 import pytest
-from sce.rates import cdr_to_mdr, mdr_to_cdr ,cpr_to_smm, smm_to_cpr, annual_to_monthly, monthly_to_annual
+
+from sce.rates import (
+    annual_to_monthly,
+    cdr_to_mdr,
+    cpr_to_smm,
+    mdr_to_cdr,
+    monthly_to_annual,
+    smm_to_cpr,
+)
 
 
 def test_annual_of_0_gives_monthly_of_0():
@@ -9,10 +17,10 @@ def test_monthly_of_0_gives_annual_of_0():
     assert monthly_to_annual(0) == 0 
 
 def test_known_values_annual_to_monthly():
-    assert annual_to_monthly(0.20) == pytest.approx(0.018423, abs = 1e-6)
+    assert annual_to_monthly(0.20) == pytest.approx(0.018423, abs=1e-6)
 
 def test_known_values_monthly_to_annual():
-    assert monthly_to_annual(0.018423) == pytest.approx(0.20, abs = 1e-5)
+    assert monthly_to_annual(0.018423) == pytest.approx(0.20, abs=1e-5)
 
 def test_inverse_monthly_annual():
     monthly = annual_to_monthly(0.20)
@@ -45,3 +53,4 @@ def test_monthly_to_annual_equals_smm_to_cpr():
 
 def test_monthly_to_annual_equals_mdr_to_cdr():
     assert monthly_to_annual(0.20) == mdr_to_cdr(0.20)
+    

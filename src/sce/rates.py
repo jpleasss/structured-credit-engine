@@ -8,7 +8,7 @@ def monthly_to_annual(monthly: float) -> float:
     if not (0<= monthly<= 1):
         raise ValueError(f"Monthly rate must be between 0 and 1, got {monthly}")
     annual = 1-((1-monthly)**12)
-    return annual
+    return annual                  
 
 def smm_to_cpr(smm: float) -> float:
     """Converts single monthly mortality rate to conditional prepayment rate"""
